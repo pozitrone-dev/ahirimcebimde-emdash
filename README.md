@@ -66,3 +66,16 @@ The first deployment provisions the named D1 database and R2 bucket from `wrangl
 - [Node.js variant](../blog) -- same template using SQLite and local file storage
 - [All templates](../)
 - [EmDash documentation](https://docs.emdashcms.com/)
+
+## IndexNow
+
+The EmDash after-publish hook is limited to live, canonical articles in `posts`
+and `haberler`. It stays inactive without the production Worker secret
+`INDEXNOW_KEY` (use 24 random bytes formatted as lowercase hex). Set the secret
+only on the production Worker with the Cloudflare dashboard or
+`wrangler secret put INDEXNOW_KEY`. Do not commit its value. The Worker serves
+the ownership proof at the protocol's `/<key>.txt` path on the canonical host
+only. Publishing continues if the notification fails; check Worker logs for
+acceptance (200), pending key validation (202), or an unsuccessful submission.
+Test locally with `node --test tests/indexnow.test.mjs`. Do not set production
+secrets or send live IndexNow requests from development or preview builds.

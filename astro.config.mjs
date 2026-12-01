@@ -4,6 +4,7 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
 	output: "server",
@@ -30,6 +31,12 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
+			plugins: [{
+				id: "ahirim-indexnow",
+				version: "1.0.0",
+				format: "native",
+				entrypoint: fileURLToPath(new URL("./src/lib/indexnow-plugin.mjs", import.meta.url)),
+			}],
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 		}),
